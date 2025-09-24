@@ -1,0 +1,49 @@
+﻿@page
+@model Lesson4Part2Task2.Pages.Events.IndexModel
+@{
+}
+
+<h2>Events</h2>
+
+<form method="get">
+    <input type="text" name="SearchString" value="@Model.SearchString" placeholder="Search by title or location" />
+    <button type="submit">Search</button>
+</form>
+
+<a asp-page="./Index" asp-route-SortOrder="count">↑ Participants</a> |
+<a asp-page="./Index" asp-route-SortOrder="count_desc">↓ Participants</a>
+
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Date</th>
+            <th>Location</th>
+            <th>Participants</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var ev in Model.Events)
+        {
+            <tr>
+                <td>@ev.Title</td>
+                <td>@ev.Date.ToShortDateString()</td>
+                <td>@ev.Location</td>
+                <td>
+                    <ul>
+                        @foreach (var ep in ev.EventParticipants)
+                        {
+                            <li>@ep.Participant.FullName (@ep.Participant.Email)</li>
+                        }
+                    </ul>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div>
+    <a asp-page="./Index" asp-route-PageNumber="@(Model.PageNumber - 1)"
+       class="@(Model.PageNumber <= 1 ? "disabled" : "")">Previous</a> |
+    <a asp-page="./Index" asp-route-PageNumber="@(Model.PageNumber + 1)">Next</a>
+</div>

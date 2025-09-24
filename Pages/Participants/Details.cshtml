@@ -1,0 +1,15 @@
+﻿@page
+@model Lesson4Part2Task2.Pages.Participants.DetailsModel
+@{
+}
+
+<h2>@Model.Participant.FullName</h2>
+<p>Email: @Model.Participant.Email</p>
+
+<h3>Registered Events</h3>
+<ul>
+    @foreach (var ep in Model.Participant.EventParticipants)
+    {
+        <li>@ep.Event.Title (@ep.Event.Date.ToShortDateString(), @ep.Event.Location)</li>
+    }
+</ul>
